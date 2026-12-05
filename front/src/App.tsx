@@ -6,6 +6,7 @@ import { MobileNav } from "./components/MobileNav"
 import { Home } from "./screens/Home"
 import { Results } from "./screens/Results"
 import { Seats } from "./screens/Seats"
+import { Checkout } from "./screens/Checkout"
 
 export default function App() {
   const [screen, setScreen] = useState<Screen>("home")
@@ -51,6 +52,13 @@ export default function App() {
             setSeat(s)
             go("checkout")
           }}
+        />
+      )}
+      {screen === "checkout" && (
+        <Checkout
+          seat={seat}
+          onBack={() => go("seats")}
+          onConfirm={() => go("success")}
         />
       )}
       
