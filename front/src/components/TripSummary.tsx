@@ -1,4 +1,4 @@
-export function TripSummary({ price, seat }: { price: number seat?: string }) {
+export function TripSummary({ price, seat }: { price: number; seat?: string }) {
   return (
     <aside className="summary">
       <span className="eyebrow">Resumo da viagem</span>

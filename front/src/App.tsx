@@ -7,6 +7,7 @@ import { Home } from "./screens/Home"
 import { Results } from "./screens/Results"
 import { Seats } from "./screens/Seats"
 import { Checkout } from "./screens/Checkout"
+import { Success } from "./screens/Success"
 
 export default function App() {
   const [screen, setScreen] = useState<Screen>("home")
@@ -60,6 +61,9 @@ export default function App() {
           onBack={() => go("seats")}
           onConfirm={() => go("success")}
         />
+      )}
+      {screen === "success" && (
+        <Success seat={seat} onHome={() => go("home")} />
       )}
       
       {!isAdmin && <Footer />}
