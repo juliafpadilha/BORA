@@ -8,6 +8,7 @@ import { Results } from "./screens/Results"
 import { Seats } from "./screens/Seats"
 import { Checkout } from "./screens/Checkout"
 import { Success } from "./screens/Success"
+import { Login } from "./screens/Login"
 
 export default function App() {
   const [screen, setScreen] = useState<Screen>("home")
@@ -64,6 +65,15 @@ export default function App() {
       )}
       {screen === "success" && (
         <Success seat={seat} onHome={() => go("home")} />
+      )}
+      {screen === "login" && (
+        <Login
+          onBack={() => go("home")}
+          onLogin={() => {
+            setLoggedIn(true)
+            go("profile")
+          }}
+        />
       )}
       
       {!isAdmin && <Footer />}
