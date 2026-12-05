@@ -5,7 +5,7 @@ import { Header } from "./components/Header"
 import { MobileNav } from "./components/MobileNav"
 import { Home } from "./screens/Home"
 import { Results } from "./screens/Results"
-
+import { Seats } from "./screens/Seats"
 
 export default function App() {
   const [screen, setScreen] = useState<Screen>("home")
@@ -40,6 +40,16 @@ export default function App() {
           onSelect={(id) => {
             setFlight(id)
             go("seats")
+          }}
+        />
+      )}
+      {screen === "seats" && (
+        <Seats
+          flight={flight}
+          onBack={() => go("results")}
+          onContinue={(s) => {
+            setSeat(s)
+            go("checkout")
           }}
         />
       )}
