@@ -9,6 +9,7 @@ import { Seats } from "./screens/Seats"
 import { Checkout } from "./screens/Checkout"
 import { Success } from "./screens/Success"
 import { Login } from "./screens/Login"
+import { Profile } from "./screens/Profile"
 
 export default function App() {
   const [screen, setScreen] = useState<Screen>("home")
@@ -75,6 +76,7 @@ export default function App() {
           }}
         />
       )}
+      {screen === "profile" && <Profile onNavigate={go} />}
       
       {!isAdmin && <Footer />}
       {!isAdmin && (
