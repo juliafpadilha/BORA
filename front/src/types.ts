@@ -1,0 +1,1 @@
+export type Screen = "home" | "results" | "seats" | "checkout" | "success" | "login" | "profile" | "trips" | "checkin" | "boarding" | "loyalty" | "explore" | "package" | "preferences" | "play" | "admin-login" | "admin-dashboard" | "admin-capitals" | "admin-aircraft" | "admin-flights"

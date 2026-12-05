@@ -1,0 +1,51 @@
+import { useState } from "react"
+import type { Screen } from "./types"
+import { Footer } from "./components/Footer"
+import { Header } from "./components/Header"
+import { MobileNav } from "./components/MobileNav"
+import { Home } from "./screens/Home"
+
+
+export default function App() {
+  const [screen, setScreen] = useState<Screen>("home")
+  const [flight, setFlight] = useState("BR2041")
+  const [seat, setSeat] = useState("8C")
+  const [loggedIn, setLoggedIn] = useState(false)
+  const go = (next: Screen) => {
+    setScreen(next)
+    window.scrollTo({ top: 0, behavior: "smooth" })
+  }
+  const requireAccount = (destination: "trips" | "profile") =>
+    loggedIn ? go(destination) : go("login")
+  const isAdmin = screen.startsWith("admin-")
+
+  return (
+    <div className="app">
+      {!isAdmin && (
+        <Header
+          goHome={() => go("home")}
+          goTrips={() => requireAccount("trips")}
+          goAccount={() => requireAccount("profile")}
+          goAdmin={() => go("admin-login")}
+          goLoyalty={() => go("loyalty")}
+          goExplore={() => go("explore")}
+          loggedIn={loggedIn}
+        />
+      )}
+      {screen === "home" && <Home onSearch={() => go("results")} />}
+      
+      {!isAdmin && <Footer />}
+      {!isAdmin && (
+        <MobileNav
+          screen={screen}
+          loggedIn={loggedIn}
+          onNavigate={(target) =>
+            target === "profile" || target === "trips"
+              ? requireAccount(target)
+              : go(target)
+          }
+        />
+      )}
+    </div>
+  )
+}
