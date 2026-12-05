@@ -4,6 +4,7 @@ import { Footer } from "./components/Footer"
 import { Header } from "./components/Header"
 import { MobileNav } from "./components/MobileNav"
 import { Home } from "./screens/Home"
+import { Results } from "./screens/Results"
 
 
 export default function App() {
@@ -33,6 +34,15 @@ export default function App() {
         />
       )}
       {screen === "home" && <Home onSearch={() => go("results")} />}
+      {screen === "results" && (
+        <Results
+          onBack={() => go("home")}
+          onSelect={(id) => {
+            setFlight(id)
+            go("seats")
+          }}
+        />
+      )}
       
       {!isAdmin && <Footer />}
       {!isAdmin && (
