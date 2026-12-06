@@ -12,6 +12,7 @@ import { Login } from "./screens/Login"
 import { Profile } from "./screens/Profile"
 import { Trips } from "./screens/Trips"
 import { Checkin } from "./screens/Checkin"
+import { BoardingPass } from "./screens/BoardingPass"
 
 export default function App() {
   const [screen, setScreen] = useState<Screen>("home")
@@ -86,6 +87,9 @@ export default function App() {
           onBack={() => go("trips")}
           onContinue={() => go("boarding")}
         />
+      )}
+      {screen === "boarding" && (
+        <BoardingPass seat={seat} onTrips={() => go("trips")} />
       )}
       
       {!isAdmin && <Footer />}
