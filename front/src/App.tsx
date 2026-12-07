@@ -18,6 +18,7 @@ import { Explore } from "./screens/Explore"
 import { PackageDetail } from "./screens/PackageDetail"
 import { Preferences } from "./screens/Preferences"
 import { BoraPlay } from "./screens/BoraPlay"
+import { AdminLogin } from "./screens/admin/AdminLogin"
 
 export default function App() {
   const [screen, setScreen] = useState<Screen>("home")
@@ -101,7 +102,12 @@ export default function App() {
       {screen === "package" && <PackageDetail onNavigate={go} />}
       {screen === "preferences" && <Preferences onBack={() => go("loyalty")} />}
       {screen === "play" && <BoraPlay onBack={() => go("explore")} />}
-      
+      {screen === "admin-login" && (
+        <AdminLogin
+          onBack={() => go("home")}
+          onLogin={() => go("admin-dashboard")}
+        />
+      )}
       {!isAdmin && <Footer />}
       {!isAdmin && (
         <MobileNav
