@@ -20,6 +20,7 @@ import { Preferences } from "./screens/Preferences"
 import { BoraPlay } from "./screens/BoraPlay"
 import { AdminLogin } from "./screens/admin/AdminLogin"
 import { AdminDashboard } from "./screens/admin/AdminDashboard"
+import { AdminManager } from "./screens/admin/AdminManager"
 
 export default function App() {
   const [screen, setScreen] = useState<Screen>("home")
@@ -110,6 +111,15 @@ export default function App() {
         />
       )}
       {screen === "admin-dashboard" && <AdminDashboard onNavigate={go} />}
+      {screen === "admin-capitals" && (
+        <AdminManager kind="capitals" onNavigate={go} />
+      )}
+      {screen === "admin-aircraft" && (
+        <AdminManager kind="aircraft" onNavigate={go} />
+      )}
+      {screen === "admin-flights" && (
+        <AdminManager kind="flights" onNavigate={go} />
+      )}
       {!isAdmin && <Footer />}
       {!isAdmin && (
         <MobileNav
